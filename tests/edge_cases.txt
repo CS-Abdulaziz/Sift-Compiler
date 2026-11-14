@@ -1,0 +1,21 @@
+# Edge cases for the Sift scanner
+LET Avg=MEAN(students.score)
+keep students where score>=60
+show "a # b" + "Hello World"
+let abcdefghijklmnop = 1
+let abcdefghijklmnopq = 2
+let big = 1234567890
+let huge = 12345678901
+let x = 3.4.5
+let y = 12abc
+let z = 60.
+show x $ y
+show "hello
+let ok = 78.4 # trailing comment
+if x > = y then
+	show x
+done
+let w = 3.4.5 $ 12_a
+let س = ٣
+
+end
