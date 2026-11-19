@@ -1,0 +1,7 @@
+# T05 - Comments: $ @ "unclosed 3.4.5 a_very_long_names_x are all ignored here
+analysis CommentTest
+let x = 5 # trailing comment with $ and "
+# a whole-line comment
+let y = "text with # inside"
+show x + y # done
+end
