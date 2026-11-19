@@ -31,6 +31,7 @@ if not (SCANNER_DIR / "scanner.py").exists():
 if str(SCANNER_DIR) not in sys.path:
     sys.path.insert(0, str(SCANNER_DIR))
 from scanner import scan_sift_file  # noqa: E402
+from symbol_table import build_symbol_table  # noqa: E402
 
 
 st.set_page_config(
@@ -80,15 +81,6 @@ EXAMPLES = {
 
 def load_example(filename: str) -> str:
     return (EXAMPLE_DIR / filename).read_text(encoding="utf-8")
-
-
-def build_symbol_table(tokens: list[tuple[str, int, str]]) -> list[dict[str, object]]:
-    """A symbol's first occurrence only, excluding the reserved keywords."""
-    first_seen: dict[str, int] = {}
-    for kind, line_number, lexeme in tokens:
-        if kind == "IDENTIFIER":
-            first_seen.setdefault(lexeme.lower(), int(line_number))
-    return [{"Identifier": name, "First line": line} for name, line in first_seen.items()]
 
 
 def dataframe_height(row_count: int, *, minimum: int, maximum: int) -> int:
@@ -203,7 +195,7 @@ with results_col:
             )
             st.dataframe(
                 symbol_df,
-                height=dataframe_height(len(symbol_df), minimum=110, maximum=215),
+                height=dataframe_height(len(symbol_df), minimum=74, maximum=215),
                 hide_index=True,
                 use_container_width=True,
             )
@@ -216,7 +208,7 @@ with results_col:
             if error_rows:
                 st.dataframe(
                     pd.DataFrame(error_rows, columns=["Line", "Message"]),
-                    height=dataframe_height(len(error_rows), minimum=120, maximum=215),
+                    height=dataframe_height(len(error_rows), minimum=74, maximum=215),
                     hide_index=True,
                     use_container_width=True,
                 )

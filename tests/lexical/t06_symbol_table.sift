@@ -1,0 +1,12 @@
+# T06 - Symbol table: first line only, no duplicates, no keywords
+analysis Report
+load sales from "sales.csv" with (city text, amount number)
+let total = sum(sales.amount)
+let n = count(sales)
+let avg = total / n
+show SALES
+show Total + n
+keep sales where amount > avg
+sort sales by amount desc
+plot bar sales amount by city
+end

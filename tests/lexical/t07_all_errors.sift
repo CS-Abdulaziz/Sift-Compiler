@@ -1,0 +1,9 @@
+# T07 - All four error types, two errors on one line, scanner must keep going
+analysis Oops
+load sales from "sales.csv" with (city text, amount number)
+let price$ = 3.4.5
+let this_name_is_way_too_long = 12abc
+show "unfinished
+let ok = 10
+show ok @ 99
+end
