@@ -1,0 +1,13 @@
+analysis ScoreStats
+ load students from "students.csv" with (name text, score number, hours number)
+ let highest = max(students.score)
+ let lowest = min(students.score)
+ let total = sum(students.score)
+ let n = count(students)
+ let gap = highest - lowest
+ show "Highest: " + highest
+ show "Lowest: " + lowest
+ show "Total: " + total
+ show "Students: " + n
+ show "Score gap: " + gap
+end
