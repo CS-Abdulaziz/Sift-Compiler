@@ -21,5 +21,3 @@ if len(errors) > 0:
         print(f"Line {error[1]}: {error[0]}")
 else:
     print("No lexical errors found")
-
-
