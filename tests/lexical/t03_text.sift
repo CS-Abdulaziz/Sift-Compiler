@@ -1,0 +1,9 @@
+# T03 - Text literals
+analysis TextTest
+let a = "hello"
+let b = ""
+let c = "price $5 # not a comment"
+let d = "never closed
+let e = "ok again"
+show a + b
+end

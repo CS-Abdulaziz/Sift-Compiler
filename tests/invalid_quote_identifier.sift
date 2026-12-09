@@ -1,0 +1,4 @@
+analysis InvalidTwo
+ let identifier_name_far_too_long = 10
+ show "Missing closing quote
+end

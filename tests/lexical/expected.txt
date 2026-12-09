@@ -1,0 +1,62 @@
+# Expected scanner results for tests/lexical (verified against src/scanner.py @ c3b33a1)
+# Assumes: keep scanning after an error; a bad lexeme gives no token and no symbol entry;
+# '3.' and >10-digit numbers are malformed; a leading '_' is an unknown symbol, then an identifier.
+# Error 'kind' is the category only; the exact message wording is defined in src/lexical_errors.py.
+
+[t01_identifiers.sift]
+tokens = 39
+errors = 2
+  error  line 5: identifier_too_long  a_very_long_names
+  error  line 7: unknown_symbol  _
+  symbols: identtest=2, students=3, name=3, score=3, a_very_long_name=4, x1_y2=6, hidden=7, total=8, count=8
+
+[t02_numbers.sift]
+tokens = 40
+errors = 5
+  error  line 7: malformed_number  12345678901
+  error  line 8: malformed_number  3.4.5
+  error  line 9: malformed_number  12abc
+  error  line 10: malformed_number  3.
+  error  line 11: malformed_number  1.5x
+  symbols: numtest=2, a=3, b=4, c=5, d=6, e=7, f=8, g=9, h=10, i=11, j=12
+
+[t03_text.sift]
+tokens = 26
+errors = 1
+  error  line 6: unclosed_text  "never closed
+  symbols: texttest=2, a=3, b=4, c=5, d=6, e=7
+
+[t04_unknown_symbols.sift]
+tokens = 46
+errors = 4
+  error  line 3: unknown_symbol  $
+  error  line 4: unknown_symbol  @
+  error  line 5: unknown_symbol  ;
+  error  line 6: unknown_symbol  !
+  symbols: symtest=2, a=3, b=4, c=5, t=12
+
+[t05_comments.sift]
+tokens = 15
+errors = 0
+  symbols: commenttest=2, x=3, y=5
+
+[t06_symbol_table.sift]
+tokens = 60
+errors = 0
+  symbols: report=2, sales=3, city=3, amount=3, total=4, sum=4, n=5, count=5, avg=6
+
+[t07_all_errors.sift]
+tokens = 28
+errors = 6
+  error  line 4: unknown_symbol  $
+  error  line 4: malformed_number  3.4.5
+  error  line 5: identifier_too_long  this_name_is_way_too_long
+  error  line 5: malformed_number  12abc
+  error  line 6: unclosed_text  "unfinished
+  error  line 8: unknown_symbol  @
+  symbols: oops=2, sales=3, city=3, amount=3, price=4, ok=7
+
+[t08_official_sample.sift]
+tokens = 83
+errors = 0
+  symbols: grades=2, students=3, name=3, score=3, hours=3, total=4, count=4, passed=6, avg=7, mean=7

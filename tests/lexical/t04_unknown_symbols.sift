@@ -1,0 +1,14 @@
+# T04 - Unknown symbols and operator longest match
+analysis SymTest
+let a = 5 $ 3
+let b = a @ 2
+let c = a ; b
+if a ! b then
+show a
+done
+if a != b then
+show b
+done
+keep t where a >= 3
+keep t where a === 3
+end

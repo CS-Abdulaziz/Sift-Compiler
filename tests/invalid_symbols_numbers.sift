@@ -1,0 +1,4 @@
+analysis InvalidOne
+ let total = 12abc
+ show total $ 3.4.5
+end

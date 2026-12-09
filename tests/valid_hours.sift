@@ -1,0 +1,11 @@
+analysis StudyHours
+ load students from "students.csv" with (name text, score number, hours number)
+ let avg_hours = mean(students.hours)
+ if avg_hours >= 8 then
+  show "Study time is high"
+ otherwise
+  show "Study time is low"
+ done
+ sort students by hours asc
+ plot line students hours by name
+end

@@ -1,0 +1,13 @@
+# Passing students and chart
+analysis Grades
+ load students from "students.csv" with (name text, score number, hours number)
+ let total = count(students)
+ keep students where score >= 60
+ let passed = count(students)
+ let avg = mean(students.score)
+ show "Passed: " + passed + " of " + total
+ show avg
+ sort students by score desc
+ show students
+ plot bar students score by name
+end

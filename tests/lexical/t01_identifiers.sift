@@ -1,0 +1,10 @@
+# T01 - Identifier length, case, underscore
+analysis IdentTest
+load Students from "students.csv" with (name text, score number)
+let a_very_long_name = 1
+let a_very_long_names = 2
+let x1_y2 = 3
+let _hidden = 4
+LET Total = COUNT(students)
+show TOTAL
+end

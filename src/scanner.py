@@ -1,5 +1,7 @@
 import re
 
+import lexical_errors as le
+
 KEYWORDS = {'analysis', 'end', 'load', 'from', 'with', 'let', 'keep', 'where', 'sort', 'by', 'asc', 'desc', 'show', 'plot', 'bar', 'line', 'if', 'then', 'otherwise', 'done', 'number', 'text'}
 
 TOKEN_CLASSES = {
@@ -39,11 +41,11 @@ def scan_one_line(line : str, line_num):
         # The errors will be in the form: (message, line_num)
         if best_match is None:
             if line[pos] == '"':
-                error = (f'There is no closing quote for -{line[pos: ]}-', line_num)
+                error = le.unclosed_text(line[pos: ], line_num)
                 errors.append(error)
                 pos += len(line[pos:])
             else:
-                error = (f'Unknown symbol -{line[pos]}-', line_num)
+                error = le.unknown_symbol(line[pos], line_num)
                 errors.append(error)
                 pos += 1
             continue
@@ -52,10 +54,10 @@ def scan_one_line(line : str, line_num):
             pos += len(best_match[1].group())
             break
 
-        # Handling the lexemes that more 16 length
+        # Identifiers longer than MAX_IDENTIFIER_LENGTH are a lexical error
         lexeme = best_match[1].group()
-        if best_match[0] == 'IDENTIFIER' and len(lexeme) > 16:
-            error = (f'The identifier length "{lexeme}" is more than 16', line_num)
+        if best_match[0] == 'IDENTIFIER' and len(lexeme) > le.MAX_IDENTIFIER_LENGTH:
+            error = le.identifier_too_long(lexeme, line_num)
             errors.append(error)
             pos += len(lexeme)
             continue
@@ -65,10 +67,10 @@ def scan_one_line(line : str, line_num):
             int_part = lexeme.split('.')[0]
             stuck_char = end < len(line) and ((line[end].isascii() and line[end].isalpha()) or line[end] in '_.')
 
-            if stuck_char or len(int_part) > 10:
+            if stuck_char or len(int_part) > le.MAX_INTEGER_DIGITS:
                 while end < len(line) and ((line[end].isascii() and line[end].isalnum()) or line[end] in '_.'):
                     end += 1
-                error = (f'Malformed number "{line[pos:end]}"', line_num)
+                error = le.malformed_number(line[pos:end], line_num)
                 errors.append(error)
                 pos = end
                 continue
@@ -90,7 +92,13 @@ def scan_sift_file(file_codebase: str):
 
     all_tokens = []
     all_errors = []
-    for line_num, line in enumerate(file_codebase.splitlines(), start= 1):
+
+    # A UTF-8 byte-order mark is not part of the program; drop it so it is not an unknown symbol.
+    if file_codebase.startswith('\ufeff'):
+        file_codebase = file_codebase[1:]
+
+    # Split only on real line breaks (splitlines() also splits on U+2028, form feed, etc.).
+    for line_num, line in enumerate(re.split(r'\r\n|\r|\n', file_codebase), start= 1):
         tokens, errors = scan_one_line(line, line_num)
         all_tokens.extend(tokens)
         all_errors.extend(errors)
