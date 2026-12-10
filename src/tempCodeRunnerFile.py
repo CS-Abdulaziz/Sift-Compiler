@@ -1,0 +1,1 @@
+slr_table = slr_table.astype(str)

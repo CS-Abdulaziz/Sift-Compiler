@@ -1,0 +1,35 @@
+S' → program
+program → ANALYSIS ID stmts END
+stmts → stmts stmt
+stmts → ε
+stmt → LOAD ID FROM STRLIT WITH ( cols )
+stmt → LET ID ASSIGN expr
+stmt → ID ASSIGN expr
+stmt → KEEP ID WHERE cond
+stmt → SORT ID BY ID order
+stmt → SHOW expr
+stmt → PLOT kind ID ID BY ID
+stmt → IF cond THEN stmts DONE
+stmt → IF cond THEN stmts OTHERWISE stmts DONE
+cols → cols , col
+cols → col
+col → ID type
+type → NUMBER_T
+type → TEXT_T
+order → ASC
+order → DESC
+kind → BAR
+kind → LINE
+cond → expr RELOP expr
+expr → expr + term
+expr → expr - term
+expr → term
+term → term * factor
+term → term / factor
+term → factor
+factor → NUMLIT
+factor → STRLIT
+factor → ID
+factor → ID ( ID . ID )
+factor → ID ( ID )
+factor → ( expr )
