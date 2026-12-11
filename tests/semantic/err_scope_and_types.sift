@@ -1,0 +1,16 @@
+# expect: [checker] Line 9: bonus was never made. Make it first with let. | [checker] Line 10: total was already made on line 4. | Line 11: total is a number, so it cannot be given a text value. | Line 12: - needs numbers on both sides, but name is text. | Line 13: count needs a table, but total is a number. | Line 14: amount is a number and "big" is text, so they cannot be compared. | Line 15: plot needs a number column for y, but city is text.
+analysis Mixed
+  load sales from "sales.csv" with (city text, amount number, price number)
+  let total = sum(sales.amount)
+  let name = "Riyadh"
+  if total > 100 then
+    let bonus = 5
+  done
+  show bonus
+  let total = 0
+  total = "many"
+  let gap = name - 1
+  let rows = count(total)
+  keep sales where amount == "big"
+  plot bar sales city by amount
+end
