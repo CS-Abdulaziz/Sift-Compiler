@@ -1,0 +1,5 @@
+# expect: error Line 5: I expected a name, end, load, let, keep, sort, show, plot, if, done or otherwise, but found end of input.
+analysis Grades
+  load students from "students.csv" with (name text, score number)
+  show students
+  sort students by score desc

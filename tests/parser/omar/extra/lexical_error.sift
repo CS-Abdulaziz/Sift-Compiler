@@ -1,0 +1,5 @@
+# expect: error Lexical errors found, so parsing did not start.
+analysis Broken
+  let price = 3.4.5
+  show price $ 2
+end

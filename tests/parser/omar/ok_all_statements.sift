@@ -1,0 +1,24 @@
+# expect: accept
+# Assign, sort asc, plot line, nested if, an empty if body, precedence and brackets
+analysis Shop
+  load sales from "sales.csv" with (city text, amount number, price number)
+  let total = sum(sales.amount)
+  let top = max(sales.price)
+  let low = min(sales.price)
+  let n = count(sales)
+  let avg = (total - low) / n * 2 + 1
+  total = total + 10
+  keep sales where amount >= avg
+  if n > 3 then
+    if top != low then
+      show "Prices differ"
+    otherwise
+      show "Same price"
+    done
+  done
+  if avg == 0 then
+  done
+  sort sales by price asc
+  show sales
+  plot line sales amount by city
+end
