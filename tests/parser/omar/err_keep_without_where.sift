@@ -1,0 +1,6 @@
+# expect: error Line 4: I expected where, but found score.
+analysis Grades
+  load students from "students.csv" with (name text, score number)
+  keep students score > 60
+  show students
+end

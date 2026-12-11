@@ -1,0 +1,18 @@
+# expect: no errors
+analysis Sales
+  load sales from "sales.csv" with (city text, amount number, price number)
+  let total = sum(sales.amount)
+  let label = "small"
+  if total > 1000 then
+    let bonus = total * 0.1
+    show "Bonus: " + bonus
+    label = "big"
+  otherwise
+    let missing = 1000 - total
+    show "Missing: " + missing
+  done
+  keep sales where city != "Riyadh"
+  sort sales by price asc
+  show label
+  show sales
+end

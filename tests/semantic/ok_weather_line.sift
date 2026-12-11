@@ -1,0 +1,12 @@
+# expect: no errors
+analysis Weather
+  load weather from "weather.csv" with (day text, temperature number, rain number)
+  let hottest = max(weather.temperature)
+  let total_rain = sum(weather.rain)
+  let days = count(weather)
+  show "Highest temperature: " + hottest
+  show "Average rain per day: " + total_rain / days
+  plot line weather temperature by day
+  keep weather where rain > 0
+  show weather
+end
