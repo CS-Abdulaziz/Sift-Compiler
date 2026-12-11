@@ -1,1 +1,1 @@
-slr_table = slr_table.astype(str)
+parse_minimal.txt
