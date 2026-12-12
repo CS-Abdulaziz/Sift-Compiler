@@ -1,0 +1,3 @@
+# expect: error | but found end of input.
+analysis Incomplete
+  show "Missing the closing end"

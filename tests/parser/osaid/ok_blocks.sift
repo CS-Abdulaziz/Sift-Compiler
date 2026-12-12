@@ -1,0 +1,23 @@
+# expect: accept
+analysis Blocks
+  load sales from "sales.csv" with (city text, amount number, price number)
+  let total = sum(sales.amount)
+  let high = max(sales.price)
+  let low = min(sales.price)
+  let rows = count(sales)
+  let value = (total - low) / rows * 2 + 1
+  value = value + 10
+  if rows > 0 then
+    if high != low then
+      show "Different prices"
+    otherwise
+      show "Same prices"
+    done
+  done
+  if value == 0 then
+  done
+  keep sales where amount >= 50
+  sort sales by price asc
+  show sales
+  plot line sales amount by city
+end
