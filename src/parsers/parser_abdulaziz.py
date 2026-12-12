@@ -41,7 +41,10 @@ def display_symbols(expected_symbols) -> list:
 def report_error(expected_lexemes, token_tuple):
     line = token_tuple[1]
     found = token_tuple[2]
-    return f"Line {line}: I expected {', '.join(expected_lexemes)}, but found {found}."
+    if len(expected_lexemes) == 1:
+        return f"Line {line}: I expected {expected_lexemes[0]}, but found {found}."
+
+    return f"Line {line}: I expected {', '.join(expected_lexemes[:-1])} or {expected_lexemes[-1]}, but found {found}."
 
 def parse_driver(tokens: list):
 

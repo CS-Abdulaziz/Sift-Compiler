@@ -4,8 +4,8 @@ It is a shared file with other team members. It should not be edited by the othe
 """
 import pandas as pd 
 
-SLR_TABLE_PATH = r"../Sift-Compiler/data/slr_table.csv"
-GRAMMAR_PATH = r"../Sift-Compiler/data/grammar.txt"
+SLR_TABLE_PATH = r"data/slr_table.csv"
+GRAMMAR_PATH = r"data/grammar.txt"
 NUMBER_OF_STATES = 83
 
 # this dictionary maps each lexmme in the token stream to a terminal. 
